@@ -1,0 +1,23 @@
+Feature,Organ_Source,Method,Importance
+log_ALT,Liver (Target),SHAP (Layer 1),0.105094
+log_AST,Liver (Target),SHAP (Layer 1),0.013794
+log_Total_Bilirubin,Liver (Target),SHAP (Layer 1),0.007536
+Age,Liver (Target),SHAP (Layer 1),0.060456
+Sex_1M_2F,Liver (Target),SHAP (Layer 1),0.019898
+log_hs_CRP,Liver (Target),SHAP (Layer 1),0.091964
+log_ALT,Liver (Target),Gradient Attribution (Layer 2),0.068331
+log_AST,Liver (Target),Gradient Attribution (Layer 2),0.026316
+log_Total_Bilirubin,Liver (Target),Gradient Attribution (Layer 2),0.023589
+Age,Liver (Target),Gradient Attribution (Layer 2),0.026527
+Sex_1M_2F,Liver (Target),Gradient Attribution (Layer 2),0.029991
+log_hs_CRP,Liver (Target),Gradient Attribution (Layer 2),0.020059
+HbA1c_pct,Pancreas,Gradient Attribution (Layer 2),0.046831
+Fasting_Glucose_mg_dL,Pancreas,Gradient Attribution (Layer 2),0.114361
+Insulin_Use,Pancreas,Gradient Attribution (Layer 2),0.035735
+BMI,Adipose,Gradient Attribution (Layer 2),0.029961
+Waist_Circumference_cm,Adipose,Gradient Attribution (Layer 2),0.068609
+Systolic_BP_mmHg,Heart,Gradient Attribution (Layer 2),0.011521
+Diastolic_BP_mmHg,Heart,Gradient Attribution (Layer 2),0.016304
+eGFR,Kidney,Gradient Attribution (Layer 2),0.015151
+log_Serum_Creatinine,Kidney,Gradient Attribution (Layer 2),0.014964
+BUN_mg_dL,Kidney,Gradient Attribution (Layer 2),0.015202

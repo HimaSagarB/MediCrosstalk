@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organ Crosstalk · Research Workspace</title>
+<meta name="description" content="A local research interface for multi-organ risk prediction and explainability.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="Organ Crosstalk home"><img src="/favicon.svg" alt="" width="38" height="38"><span>Organ Crosstalk<small>RESEARCH WORKSPACE</small></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <nav aria-label="Main navigation">
+    <button class="nav-item active" data-page="assessment"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg>Risk assessment</button>
+    <button class="nav-item" data-page="explainability"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15v-4m5 4V7m5 8v-6"/></svg>Explainability</button>
+    <button class="nav-item" data-page="performance"><svg viewBox="0 0 24 24"><path d="M4 19h16M5 15l5-5 4 2 5-7"/><circle cx="10" cy="10" r="1"/></svg>Model performance</button>
+  </nav>
+  <div class="sidebar-study"><div class="nav-label">STUDY SCOPE</div><p>Five organs.<br>One connected system.</p><span>Heart · Kidney · Liver<br>Pancreas · Adipose</span><div class="scope-line"></div><span>Isolated prediction<br>Cross-organ prediction<br>Feature attribution</span></div>
+  <div class="sidebar-bottom"><span class="research-tag">Research prototype</span><p>For academic demonstration.<br>Not a diagnostic device.</p></div>
+</aside>
+<div class="app-shell">
+<header class="topbar"><div>Multi-organ risk prediction <span class="slash">/</span> <span id="breadcrumb">Risk assessment</span></div><span class="local-badge"><span></span>Local model inference</span></header>
+<main>
+  <section class="page-heading"><div><div class="eyebrow">MULTI-ORGAN CROSSTALK ANALYSIS</div><h1 id="page-title">Risk assessment</h1><p id="page-description">Explore how organ-specific and cross-organ inputs shape model predictions.</p></div><button class="button secondary" id="export" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>Export results</button></section>
+  <div id="global-error" class="error-banner" role="alert" hidden></div>
+  <section id="assessment-page" class="page">
+    <div class="workspace">
+      <section class="input-panel panel" aria-labelledby="profile-title">
+        <div class="panel-heading"><div><h2 id="profile-title">Patient profile</h2><p>Clinical inputs used for prediction</p></div><span class="profile-mark">P</span></div>
+        <div class="profile-tools"><span id="profile-type">Sample profile</span><button id="load-demo" type="button">Reset sample</button></div>
+        <form id="patient-form"><div id="input-groups"></div><div class="form-footer"><p id="input-status">All fields are prefilled with a sample patient.</p><button class="button primary" id="run" type="submit"><svg viewBox="0 0 24 24"><path d="m9 5 10 7-10 7Z"/></svg><span>Run assessment</span></button></div></form>
+      </section>
+      <div class="results-column">
+        <section class="panel result-panel" aria-labelledby="results-title">
+          <div class="panel-heading"><div><div class="eyebrow">PREDICTION WORKSPACE</div><h2 id="results-title">Organ risk overview</h2></div><span id="result-state" class="small-tag">Awaiting assessment</span></div>
+          <div class="organ-tabs" role="tablist" aria-label="Target organ" id="organ-tabs"></div>
+          <div id="empty-state" class="empty-state"><div class="empty-illustration"><svg viewBox="0 0 120 75"><path d="M8 39h24l10-20 17 40 13-28 9 8h31"/><circle cx="42" cy="19" r="4"/><circle cx="59" cy="59" r="4"/><circle cx="72" cy="31" r="4"/></svg></div><h3>A connected view of organ risk</h3><p>Review the sample profile or enter patient values,<br>then run an assessment to compare both models.</p><div class="empty-labels"><span>5 organ models</span><span>20 directed pairs</span><span>Saved model inference</span></div></div>
+          <div id="prediction-detail" hidden></div>
+        </section>
+        <section class="panel" id="comparison-panel" hidden><div class="panel-heading"><div><h2>All-organ comparison</h2><p>Same patient profile · five disease endpoints</p></div><span class="small-tag">5 organs</span></div><div class="table-scroll"><table class="comparison-table"><thead><tr><th>Organ / endpoint</th><th>Layer 1</th><th>Layer 2</th><th>Change</th></tr></thead><tbody id="comparison-body"></tbody></table></div><div class="panel-footnote">Changes are shown in percentage points (pp). Model differences are not measured prediction error.</div></section>
+        <section class="panel pairwise-panel" id="pairwise-panel" hidden><div class="panel-heading"><div><h2>Pairwise organ interactions</h2><p id="pairwise-description">Select a second organ to inspect its input combination.</p></div><span class="small-tag">Layer 2</span></div><div class="pair-selector"><label for="pair-organ">Compare with</label><select id="pair-organ"></select></div><div id="pair-focus"></div><div class="table-scroll"><table><thead><tr><th>Input combination</th><th>Predicted risk</th><th>vs. Layer 1</th></tr></thead><tbody id="pairwise-body"></tbody></table></div><div class="panel-footnote">Only the selected external organ keeps its patient values. Other external inputs are set to their standardized baseline. These comparisons describe model behavior, not causal disease effects.</div></section>
+      </div>
+    </div>
+  </section>
+  <section id="explainability-page" class="page" hidden><div class="evidence-toolbar"><div><label for="xai-organ">Target organ</label><select id="xai-organ"></select></div><p>Saved study-level explanations · not specific to the current patient</p></div><div id="xai-gallery" class="figure-grid"></div></section>
+  <section id="performance-page" class="page" hidden><div class="panel"><div class="panel-heading"><div><h2>Held-out model performance</h2><p>Saved evaluation results for the selected models</p></div><span class="small-tag">Study results</span></div><div class="table-scroll"><table><thead><tr><th>Organ</th><th>Layer 1 AUROC</th><th>Layer 2 AUROC</th><th>Layer 2 recall</th><th>Layer 2 F1</th></tr></thead><tbody id="metrics-body"></tbody></table></div><div class="panel-footnote">Layer 2 does not improve every endpoint: kidney AUROC is slightly lower. Pancreas recall and F1 are zero at the saved evaluation threshold.</div></div><div id="study-gallery" class="figure-grid study-gallery"></div></section>
+  <footer class="page-footer"><span>Organ Crosstalk Research Workspace</span><span>Saved models · Local processing · No retraining</span></footer>
+</main>
+</div>
+<dialog id="figure-dialog"><div class="dialog-heading"><h2 id="figure-title">Study figure</h2><button class="icon-button" id="close-figure" aria-label="Close figure">×</button></div><img id="figure-image" alt=""><p>Saved study-level figure</p></dialog>
+</body></html>

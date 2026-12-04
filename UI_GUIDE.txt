@@ -1,0 +1,61 @@
+ORGAN CROSSTALK — LOCAL PRESENTATION INTERFACE
+
+Active project:
+/Users/himasagarb/Projects/ProjectPhase_Final CodeFiles
+
+START
+cd "$HOME/Projects/ProjectPhase_Final CodeFiles"
+bash run_ui.sh
+
+Open http://127.0.0.1:8000 in your browser.
+Keep the terminal running. Press Control+C there to stop the app.
+If port 8000 is occupied, use: bash run_ui.sh --port 8001
+Then open http://127.0.0.1:8001.
+
+PRESENTATION FLOW
+1. Start on Risk assessment. The sample patient is prefilled.
+2. Click Run assessment to load predictions from the saved models.
+3. Select Heart, Kidney, Liver, Pancreas, or Adipose to inspect its results.
+4. Under Pairwise organ interactions, select the second organ.
+5. Open Explainability to show saved SHAP and attribution figures.
+6. Open Model performance to show held-out metrics and correlation plots.
+7. Export results downloads the current patient inputs and predictions as JSON.
+
+Custom inputs:
+Expand the biomarker sections and enter values in the displayed units.
+Every field is required. Reset sample restores all demo values.
+After edits, run assessment again; old results are marked as out of date.
+
+WHAT IS CONNECTED
+app.py: standard-library local HTTP server on 127.0.0.1 only.
+web/: browser interface, styles, and interactions; no remote fonts or CDNs.
+run_ui.sh: launches the existing local .venv Python environment.
+Prediction path: pipeline/predict_patient.py, using saved model files.
+The underlying trained models and prediction implementation are unchanged.
+Models are cached in server memory after first use. There is no training action.
+Patient inputs are held in memory; no patient records are written by the app.
+Exported results contain the entered inputs, so export only when intended.
+Study figures and metrics are read from pipeline/outputs/.
+
+INTERPRETING RESULTS
+Layer 1: target-organ input model.
+Layer 2: cross-organ model using all external organ inputs.
+Changes are percentage points, not measured prediction error.
+A selected pair keeps one external organ's patient inputs while the other
+external inputs are zero in standardized feature space. It is not a separate
+pair-specific trained model or a causal estimate of disease interaction.
+XAI figures describe saved study-level explanations, not the current patient.
+The interface is an academic research prototype, not a diagnostic device.
+
+VERIFICATION — 4 DECEMBER 2026
+- Five organ predictions matched the terminal demo within rounding tolerance.
+- All 20 directed pairwise scores returned finite probabilities.
+- Missing, non-finite, invalid categorical and invalid numerical inputs rejected.
+- Systolic pressure must exceed diastolic pressure.
+- Requests from other origins rejected; saved model files are not exposed.
+- Existing XAI and study figures loaded through allowlisted routes.
+- Browser: sample assessment, organ switching, pair selection, stale-input
+  indicators, sample reset, XAI gallery/enlargement, performance view, and
+  JSON download checked.
+- Responsive narrow-screen check: 390px viewport without page overflow.
+- Full model retraining was not performed.

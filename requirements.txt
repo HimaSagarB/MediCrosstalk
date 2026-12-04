@@ -1,0 +1,11 @@
+# Versions from the working Python 3.14 presentation environment.
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1
+torch==2.15.0
+scipy==1.18.1
+shap==0.54.1
+openpyxl==3.1.5
+pyarrow==26.0.1

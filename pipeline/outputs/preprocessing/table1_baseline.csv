@@ -1,0 +1,26 @@
+Variable,"Overall (n=9,693)"
+Age (years),49.6 ± 18.6
+Sex (% Female),51.3%
+BMI (kg/m²),29.8 ± 7.4
+Waist Circumference (cm),100.4 ± 17.2
+Systolic BP (mmHg),124.4 ± 19.6
+Diastolic BP (mmHg),74.8 ± 11.7
+HbA1c (%),5.8 ± 1.1
+Fasting Glucose (mg/dL),112.8 ± 36.3
+ALT (U/L),21.8 ± 15.5
+AST (U/L),21.6 ± 11.1
+Total Bilirubin (mg/dL),0.5 ± 0.3
+Serum Creatinine (mg/dL),0.9 ± 0.3
+BUN (mg/dL),14.8 ± 5.7
+eGFR (mL/min/1.73m²),94.9 ± 23.0
+ACR (mg/g),39.6 ± 161.5
+hs-CRP (mg/L),4.0 ± 6.5
+CAP (dB/m),263.8 ± 63.0
+LSM (kPa),5.9 ± 4.0
+"Steatosis (%, CAP>=288)",35.2%
+"Fibrosis (%, LSM>=8 kPa)",11.3%
+"Albuminuria (%, ACR>=30)",13.8%
+Hypertension (%),31.3%
+Diabetes — No (%),82.5%
+Diabetes — Borderline (%),2.8%
+Diabetes — Yes (%),14.7%

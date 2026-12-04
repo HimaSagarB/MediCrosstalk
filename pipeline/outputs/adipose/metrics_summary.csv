@@ -1,0 +1,7 @@
+Stage,Model,Train_Accuracy,Test_Accuracy,AUROC,PR_AUC,Precision,Recall,F1_Score,Brier_Score,RMSE,MAE,Status
+Layer 1 Candidate,Random_Forest,0.7671,0.7628,0.813,0.8689,0.7779,0.8623,0.8179,0.168,0.4098,0.3404,Selected Best Layer 1
+Layer 1 Final Isolated,Best: Random_Forest,0.7671,0.7628,0.813,0.8689,0.7779,0.8623,0.8179,0.168,0.4098,0.3404,Primary Isolated
+Layer 2 Candidate,Target_Centric_Cross_Attention,0.8254,0.8128,0.8817,0.9165,0.8316,0.874,0.8523,0.1326,0.3641,0.2551,Candidate
+Layer 2 Candidate,Directed_Bio_GNN,0.8192,0.8185,0.8852,0.9213,0.8384,0.8748,0.8562,0.1309,0.3618,0.2627,Selected Best Layer 2
+Layer 2 Candidate,Gated_Bilinear_Fusion,0.8213,0.8118,0.885,0.9223,0.8303,0.874,0.8516,0.1317,0.3628,0.2595,Candidate
+Layer 2 Final Cross-Organ,Best: Directed_Bio_GNN,0.8192,0.8185,0.8852,0.9213,0.8384,0.8748,0.8562,0.1309,0.3618,0.2627,"Enhanced (++0.0722 AUROC Delta, ++0.0557 Acc Delta)"

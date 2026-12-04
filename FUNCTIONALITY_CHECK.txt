@@ -1,0 +1,36 @@
+Functionality check: 4 December 2026
+
+PASS: All five saved Layer 1 and Layer 2 organ models loaded and predicted.
+PASS: Five-organ demo and patient-specific crosstalk heatmap generation.
+PASS: Individual heart report with pairwise crosstalk scores.
+PASS: Disease correlation and biomarker correlation graph generation.
+PASS: Held-out AUROC graph generation after selecting Matplotlib's Agg backend.
+PASS: Data preprocessing and XAI generation for all five organs using saved
+      models, 100 training rows and 32 test rows per organ. Each produced
+      SHAP and gradient attribution records with finite importance values,
+      and at least five XAI figures. This was a sampled functionality check.
+
+Runtime:
+The default python3 has no project dependencies installed.
+The working environment is in the sibling project:
+../projectphase2_riskscore_final/.venv/bin/python
+run_demo.sh selects this environment automatically when no local .venv exists.
+Keep that sibling environment available for the presentation on this computer.
+Override it with PROJECT_PYTHON if using another prepared environment.
+
+Terminal commands from this project directory:
+bash run_demo.sh
+bash run_demo.sh --demo --organ H --show-pairwise
+bash run_demo.sh --demo
+The last command opens the organ-selection menu; enter Q to exit.
+
+Scope and presentation notes:
+No full model retraining or master training pipeline run was performed.
+Saved research metrics were not recalculated or clinically validated.
+XAI sample outputs and log are under /private/tmp/projectphase-xai-check and
+/private/tmp/projectphase_functionality_check.log; original full-cohort XAI
+outputs remain in pipeline/outputs/<organ>/.
+Existing graphs show associations and model performance, not progression over time.
+The saved kidney AUROC decreases from 0.8185 to 0.8142 with Layer 2.
+Saved pancreas metrics have zero precision/recall/F1 at the reported threshold.
+The master training runner still does not invoke the AUROC comparison script.

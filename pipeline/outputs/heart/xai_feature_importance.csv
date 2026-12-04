@@ -1,0 +1,19 @@
+Feature,Organ_Source,Method,Importance
+Age,Heart (Target),SHAP (Layer 1),0.189222
+Sex_1M_2F,Heart (Target),SHAP (Layer 1),0.012987
+log_hs_CRP,Heart (Target),SHAP (Layer 1),0.052734
+Age,Heart (Target),Gradient Attribution (Layer 2),0.073598
+Sex_1M_2F,Heart (Target),Gradient Attribution (Layer 2),0.054642
+log_hs_CRP,Heart (Target),Gradient Attribution (Layer 2),0.016196
+eGFR,Kidney,Gradient Attribution (Layer 2),0.014456
+log_Serum_Creatinine,Kidney,Gradient Attribution (Layer 2),0.017425
+BUN_mg_dL,Kidney,Gradient Attribution (Layer 2),0.00614
+log_Albumin_Creatinine_Ratio_ACR,Kidney,Gradient Attribution (Layer 2),0.036403
+HbA1c_pct,Pancreas,Gradient Attribution (Layer 2),0.013081
+Fasting_Glucose_mg_dL,Pancreas,Gradient Attribution (Layer 2),0.012281
+Insulin_Use,Pancreas,Gradient Attribution (Layer 2),0.011552
+log_ALT,Liver,Gradient Attribution (Layer 2),0.009699
+log_AST,Liver,Gradient Attribution (Layer 2),0.014502
+Liver_Fat_CAP_dB_m,Liver,Gradient Attribution (Layer 2),0.011765
+BMI,Adipose,Gradient Attribution (Layer 2),0.014237
+Waist_Circumference_cm,Adipose,Gradient Attribution (Layer 2),0.033754
